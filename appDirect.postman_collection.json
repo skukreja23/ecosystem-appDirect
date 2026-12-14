@@ -1,0 +1,162 @@
+{
+  "info": {
+    "_postman_id": "564fc0f3-0aca-4b72-8798-d7afcd915268",
+    "name": "appDirect",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58253967",
+    "_collection_link": "https://go.postman.co/collection/58253967-564fc0f3-0aca-4b72-8798-d7afcd915268?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "update-apps",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation SetKnowledgeBaseUrl($input: UpdateProductInput!) {\n  updateProduct(input: $input) {\n    product {\n      id\n      support {\n        helpCenterUrl {\n          locale\n          value\n        }\n      }\n    }\n    userErrors {\n      __typename\n    }\n  }\n}\n",
+            "variables": ""
+          }
+        },
+        "url": {
+          "raw": "https://ecosystem.infoblox.com/api/graphql",
+          "protocol": "https",
+          "host": [
+            "ecosystem",
+            "infoblox",
+            "com"
+          ],
+          "path": [
+            "api",
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "publish-apps",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation PublishListing($input: TriggerProductPublicationProcessInput!) {\n  triggerProductPublicationProcess(input: $input) {\n    productPublicationProcesses {\n      id\n      productId\n    }\n  }\n}\n",
+            "variables": "{\n  \"input\": {\n    \"productIds\": [\"{{productId}}\"]\n  }\n}\n"
+          }
+        },
+        "url": {
+          "raw": "https://ecosystem.infoblox.com/api/graphql",
+          "protocol": "https",
+          "host": [
+            "ecosystem",
+            "infoblox",
+            "com"
+          ],
+          "path": [
+            "api",
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "clientSecret",
+        "value": "{{auth_secret_10xd}}",
+        "type": "string"
+      },
+      {
+        "key": "scope",
+        "value": "ROLE_CHANNEL_ADMIN",
+        "type": "string"
+      },
+      {
+        "key": "clientId",
+        "value": "eKJFOepSCx",
+        "type": "string"
+      },
+      {
+        "key": "accessTokenUrl",
+        "value": "https://ecosystem.infoblox.com/oauth2/token",
+        "type": "string"
+      },
+      {
+        "key": "authUrl",
+        "value": "https://ecosystem.infoblox.com/oauth2/authorize",
+        "type": "string"
+      },
+      {
+        "key": "redirect_uri",
+        "value": "https://oauth.pstmn.io/v1/browser-callback",
+        "type": "string"
+      },
+      {
+        "key": "tokenName",
+        "value": "appDirect-APIs",
+        "type": "string"
+      },
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          ""
+        ],
+        "packages": {},
+        "requests": {},
+        "type": "text/javascript"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          ""
+        ],
+        "packages": {},
+        "requests": {},
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_secret_10xd",
+      "secret": true
+    }
+  ]
+}
